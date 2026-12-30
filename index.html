@@ -2200,7 +2200,7 @@ body.dark { --rust: #7dd3fc; } body.dark .contact-form { border-color: #4a6478 !
   const profileMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const profileClamp = n => Math.max(0, Math.min(1, n));
   function updateProfileTransition() {
-    const pageRect = profilePage.getBoundingClientRect(); const p = profileClamp(1 - pageRect.top / innerHeight);
+    const pageRect = profilePage.getBoundingClientRect(); const p = profileClamp(Math.max(0, -chapterStack.getBoundingClientRect().top - 1) / Math.max(1, pageRect.top - chapterStack.getBoundingClientRect().top - 1));
     if (profileMotion.matches) { portraitFlight.style.display = "none"; coverFigure.style.visibility = ""; profileTarget.style.visibility = ""; profileCopy.style.opacity = ""; profileCopy.style.transform = ""; return; }
 profilePage.classList.add("profile-animated"); profilePage.classList.toggle("profile-arrived", p >= .98);
     if (p <= 0 || p >= 1) { portraitFlight.style.display = "none"; coverFigure.style.visibility = ""; profileTarget.style.visibility = ""; return; }
